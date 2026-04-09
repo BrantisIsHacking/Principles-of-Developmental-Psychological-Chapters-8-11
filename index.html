@@ -1,0 +1,386 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap');
+
+:root{
+  --bg:#F4F7F4;
+  --card:#FFFFFF;
+  --card-soft:#F8FAF8;
+  --text:#1C2A23;
+  --muted:#5A6A61;
+  --border:#D5DED8;
+  --brand:#0E8F67;
+  --brand-dark:#0A6C4E;
+  --ok-bg:#EAF6EB;
+  --ok-text:#1B5B36;
+  --bad-bg:#FCEDED;
+  --bad-text:#6E1D1D;
+  --shadow:0 14px 28px rgba(13,35,26,0.08);
+  --radius:14px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  background:
+    radial-gradient(1300px 680px at -12% -20%, #DDF2EA 0%, rgba(221,242,234,0) 72%),
+    radial-gradient(960px 560px at 108% 116%, #FBEBD9 0%, rgba(251,235,217,0) 68%),
+    var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  padding:clamp(14px,2.5vw,28px);
+}
+
+#quiz-wrap{
+  max-width:760px;
+  margin:0 auto;
+}
+
+.quiz-head{margin-bottom:14px}
+.eyebrow{
+  display:inline-block;
+  font-size:11px;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:#114E3A;
+  background:#D8EFE6;
+  border-radius:999px;
+  padding:4px 10px;
+  margin-bottom:10px;
+  font-weight:700;
+}
+.quiz-head h1{
+  font-family:'Fraunces',Georgia,serif;
+  font-size:clamp(1.35rem,2.4vw,1.9rem);
+  line-height:1.2;
+  margin-bottom:6px;
+}
+.subtitle{font-size:0.95rem;color:var(--muted)}
+
+#quiz-main,#score-screen{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  box-shadow:var(--shadow);
+  padding:clamp(16px,3vw,24px);
+}
+
+.meta-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:12px;
+  flex-wrap:wrap;
+}
+
+#q-num{font-size:13px;color:var(--muted);font-weight:600}
+#hud{font-size:12px;color:var(--muted);background:var(--card-soft);border:1px solid var(--border);padding:6px 10px;border-radius:999px}
+
+.prog-bar-bg{height:8px;background:#E2E8E4;border-radius:999px;margin-bottom:1rem;overflow:hidden}
+.prog-bar-fill{height:8px;background:linear-gradient(90deg,var(--brand),#2DBE8D);border-radius:999px;transition:width 0.35s ease}
+
+.chapter-badge{display:inline-block;font-size:11px;font-weight:700;padding:4px 11px;border-radius:999px;margin-bottom:12px;letter-spacing:0.02em}
+.ch8{background:#EEEDFE;color:#3C3489}
+.ch9{background:#E1F5EE;color:#085041}
+.ch10{background:#E6F1FB;color:#0C447C}
+.ch11{background:#FAEEDA;color:#633806}
+
+#q-text{font-size:1.05rem;font-weight:600;color:var(--text);line-height:1.55;margin-bottom:1rem}
+
+#options{display:grid;gap:10px}
+
+.opt-btn{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  width:100%;
+  text-align:left;
+  padding:12px 14px;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  background:var(--card);
+  font-size:14px;
+  color:var(--text);
+  cursor:pointer;
+  line-height:1.45;
+  transition:transform 0.16s ease,background 0.16s ease,border-color 0.16s ease;
+}
+
+.opt-key{
+  flex:0 0 24px;
+  height:24px;
+  width:24px;
+  border-radius:8px;
+  border:1px solid #C7D2CB;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  color:#426354;
+  background:#F4F8F5;
+  font-size:12px;
+  margin-top:1px;
+}
+
+.opt-btn:hover{transform:translateY(-1px);background:var(--card-soft);border-color:#AFBDB4}
+.opt-btn:focus-visible{outline:3px solid #9CDDC6;outline-offset:2px}
+.opt-btn.correct{background:var(--ok-bg);border-color:#9CCFA9;color:var(--ok-text)}
+.opt-btn.wrong{background:var(--bad-bg);border-color:#E2A6A6;color:var(--bad-text)}
+.opt-btn:disabled{cursor:default}
+
+#feedback{margin-top:1rem;font-size:14px;line-height:1.55;padding:12px 14px;border-radius:var(--radius);display:none;border:1px solid transparent}
+#feedback.show{display:block}
+#feedback.correct-fb{background:var(--ok-bg);border-color:#B8DCBF;color:var(--ok-text)}
+#feedback.wrong-fb{background:var(--bad-bg);border-color:#E2B3B3;color:var(--bad-text)}
+
+.controls{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:1rem}
+#shortcut-hint{font-size:12px;color:var(--muted)}
+
+#next-btn,#restart-btn{
+  padding:10px 18px;
+  border:1px solid #B7C8BE;
+  border-radius:12px;
+  background:var(--card);
+  font-size:14px;
+  color:var(--text);
+  font-weight:600;
+  cursor:pointer;
+  transition:background 0.16s ease,border-color 0.16s ease;
+}
+
+#next-btn{display:none}
+#next-btn:hover,#restart-btn:hover{background:var(--card-soft);border-color:#9BB0A3}
+
+#score-screen{display:none}
+.score-card{background:var(--card-soft);border:1px solid var(--border);border-radius:16px;padding:1.75rem;text-align:center;margin-bottom:1rem}
+.score-big{font-size:clamp(2.2rem,6vw,3.2rem);font-weight:800;color:var(--brand-dark);line-height:1}
+.score-label{font-size:14px;color:var(--muted);margin-top:8px}
+
+.chapter-scores{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:1.25rem}
+.ch-score-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.ch-score-title{font-size:12px;color:var(--muted);margin-bottom:5px;line-height:1.35}
+.ch-score-val{font-size:18px;font-weight:700;color:var(--text)}
+
+.sr-only{
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
+
+@media (max-width:640px){
+  body{padding:14px}
+  .chapter-scores{grid-template-columns:1fr}
+  .quiz-head h1{max-width:18ch}
+}
+</style>
+
+<div id="quiz-wrap">
+  <h2 class="sr-only">Developmental psychology chapters 8–11 multiple choice quiz</h2>
+  <header class="quiz-head">
+    <p class="eyebrow">Study Mode</p>
+    <h1>Developmental Psychology Quiz</h1>
+    <p class="subtitle">Chapters 8–11, randomized order, instant feedback</p>
+  </header>
+  <div id="quiz-main">
+    <div class="meta-row">
+      <div id="q-num"></div>
+      <div id="hud"><strong id="live-correct">0</strong> correct · <strong id="live-remaining">0</strong> left</div>
+    </div>
+    <div class="prog-bar-bg"><div class="prog-bar-fill" id="prog-fill" style="width:0%"></div></div>
+    <div id="chapter-tag"></div>
+    <div id="q-text"></div>
+    <div id="options"></div>
+    <div id="feedback"></div>
+    <div class="controls">
+      <p id="shortcut-hint">Use 1–4 to answer, then Enter for next.</p>
+      <button id="next-btn">Next question →</button>
+    </div>
+  </div>
+  <div id="score-screen">
+    <div class="score-card">
+      <div class="score-big" id="score-pct"></div>
+      <div class="score-label" id="score-sub"></div>
+    </div>
+    <div class="chapter-scores">
+      <div class="ch-score-card"><div class="ch-score-title">Chapter 8 — Puberty &amp; Physical Dev.</div><div class="ch-score-val" id="sc8"></div></div>
+      <div class="ch-score-card"><div class="ch-score-title">Chapter 9 — Cognition &amp; Social Dev.</div><div class="ch-score-val" id="sc9"></div></div>
+      <div class="ch-score-card"><div class="ch-score-title">Chapter 10 — Emerging Adulthood</div><div class="ch-score-val" id="sc10"></div></div>
+      <div class="ch-score-card"><div class="ch-score-title">Chapter 11 — Work &amp; Relationships</div><div class="ch-score-val" id="sc11"></div></div>
+    </div>
+    <button id="restart-btn">Retake quiz</button>
+  </div>
+</div>
+
+<script>
+const ALL_QUESTIONS = [
+{ch:8,q:"What does the 'secular trend' in puberty refer to?",opts:["An increase in the average age at which puberty begins","A historical decrease in the average age at which puberty begins","The tendency for boys to enter puberty before girls","The cross-cultural variation in pubertal timing"],ans:1,exp:"The secular trend refers to the long-term historical pattern of puberty occurring at progressively earlier ages, observed over roughly the last 150 years, likely due to improved nutrition and living conditions."},
+{ch:8,q:"Which of the following is a known environmental factor that tends to ACCELERATE the onset of puberty in girls?",opts:["Rigorous athletic training","History of family conflict and harsh parenting","Living in a wealthier country","High levels of prenatal prenatal stress hormones at birth"],ans:1,exp:"Research shows that a history of family conflict and harsh parenting is associated with earlier puberty in girls. Rigorous exercise and low body fat are associated with delayed puberty."},
+{ch:8,q:"Which structure in the HPG axis is sometimes called the 'gonadostat'?",opts:["The pituitary gland","The gonads","The hypothalamus","The adrenal gland"],ans:2,exp:"The hypothalamus is called the 'gonadostat' because it monitors and regulates the levels of sex hormones in the blood, much like a thermostat monitors temperature."},
+{ch:8,q:"The HPG axis functions as a negative feedback system. What does this mean?",opts:["High levels of sex hormones stimulate more hormone production","The system activates when hormone levels fall below the setpoint to produce more hormones","The system is inhibited by emotional stress","The system only functions in females"],ans:1,exp:"A negative feedback system is activated when levels drop below the setpoint, triggering production to bring levels back up — similar to how a thermostat works."},
+{ch:8,q:"According to the 'Adam Principle,' what is required for male sexual differentiation to occur?",opts:["The absence of androgens","The presence of XX chromosomes","The active addition of androgens, triggered by the SRY gene","High estrogen levels"],ans:2,exp:"The Adam Principle states that becoming male requires actively adding something — specifically, the SRY gene on the Y chromosome triggers a surge in androgens (~8–10 weeks prenatally) that drives male differentiation."},
+{ch:8,q:"Androgen Insensitivity Syndrome (AIS/CAIS) illustrates which key point?",opts:["Biological sex is determined solely by chromosomes","All XY individuals develop male external genitalia","Biological sex involves multiple components that do not always align","Estrogen is more powerful than androgens in fetal development"],ans:2,exp:"CAIS individuals are XY but their cells are unresponsive to androgens, so they develop female external genitalia despite having a Y chromosome — showing that sex involves genetics, hormones, AND cell responsiveness, which don't always match."},
+{ch:8,q:"Compared to other developed nations, how does the US teen pregnancy rate rank?",opts:["Among the lowest","Near the middle","Among the highest","The US has the lowest teen pregnancy rate in the world"],ans:2,exp:"Despite declining over recent decades, the US teen pregnancy rate remains much higher than that of other developed countries."},
+{ch:8,q:"What does research show about comprehensive sex education compared to abstinence-only programs?",opts:["Both are equally effective at reducing teen pregnancy","Abstinence-only programs are more effective","Comprehensive sex ed delays the transition to intercourse and reduces teen pregnancy","Neither type of program affects teen behavior"],ans:2,exp:"Research consistently shows that comprehensive sex education (which includes information about contraception and STI prevention) delays sexual initiation and reduces teen pregnancy rates, unlike abstinence-only programs."},
+{ch:8,q:"Which of the following did US teens say they most want included in sex education classes?",opts:["More detail on anatomy","Information on how to develop relationships and what falling in love means","Graphic information about STIs","Information about contraception methods only"],ans:1,exp:"Surveys of US teens show they want more information about the emotional side of relationships — like what it means to fall in love — not just the biological or health-focused content typically taught."},
+{ch:9,q:"What is the key difference between concrete operational and formal operational thinking?",opts:["Concrete thinkers can perform more complex math","Formal operational thinkers rely on direct experience; concrete thinkers do not","Formal operational thinkers can reason abstractly without needing direct experience","Concrete thinkers are better at planning ahead"],ans:2,exp:"Formal operational thinkers (typically emerging in adolescence) can reason about hypothetical and abstract situations, while concrete operational thinkers must rely on real, tangible experience to reason effectively."},
+{ch:9,q:"In the 'third eye' task, a concrete operational child is asked where a third eye should be placed if humans had one. What is the typical response?",opts:["On the back of the head, to see behind you","In the middle of the forehead, where eyes already are","On the hand, to see around corners","They cannot answer the hypothetical question"],ans:0,exp:"Concrete operational children give practical answers based on real functions — a third eye on the back of the head to see what is behind you. Formal operational thinkers generate more creative, abstract possibilities."},
+{ch:9,q:"According to Elkind, what causes adolescent egocentrism, including the personal fable and imaginary audience?",opts:["Low self-esteem and insecurity","The emergence of formal operational thinking, which they haven't yet mastered","Peer pressure from friend groups","Parental over-involvement"],ans:1,exp:"Elkind argues that as adolescents gain the new ability for formal operational thinking, they become excessively focused on their own thoughts — leading to the personal fable (belief they are unique/invincible) and the imaginary audience (feeling constantly observed)."},
+{ch:9,q:"Which is the best example of the 'personal fable'?",opts:["A teen who rehearses what she will say to her crush because she imagines everyone is watching","A teen who believes he cannot get in a car accident because 'that won't happen to me'","A teen who debates political philosophy with her teacher","A teen who feels embarrassed walking into school because he has a pimple"],ans:1,exp:"The personal fable involves a sense of invincibility or uniqueness — believing that the rules of the world don't apply to oneself, such as thinking you can't get hurt doing something risky."},
+{ch:9,q:"At Kohlberg's PRECONVENTIONAL level of moral reasoning, moral judgments are based on:",opts:["Internalized rules and laws","Personal values and ethical principles","The outcome of the action (reward or punishment)","What authority figures say is right"],ans:2,exp:"Preconventional reasoning is driven by consequences — an action is right or wrong based on whether it results in reward or punishment for the individual."},
+{ch:9,q:"Which statement best reflects POSTCONVENTIONAL moral reasoning?",opts:["'I won't steal because I'll get in trouble.'","'I won't steal because it's against the law.'","'I won't steal because it violates someone's fundamental right to their property.'","'I won't steal because my parents would be disappointed.'"],ans:2,exp:"Postconventional reasoning is guided by personal ethical principles and abstract values — such as human rights, justice, and dignity — that may even override laws."},
+{ch:9,q:"What is a major criticism of Kohlberg's theory?",opts:["It does not account for punishment as a moral motivator","Moral reasoning does not reliably predict actual moral behavior","It applies equally across all cultures","It overestimates the role of personal values"],ans:1,exp:"A key limitation is that knowing how someone reasons about moral dilemmas does not reliably predict how they will actually behave in real moral situations."},
+{ch:9,q:"What is the #1 cause of death among adolescents in the US?",opts:["Cancer","Suicide","Unintentional injury","Homicide"],ans:2,exp:"Unintentional injury (especially car accidents) is the leading cause of death among adolescents and young adults in the US."},
+{ch:9,q:"How does asynchronous brain development help explain adolescent risk-taking?",opts:["The prefrontal cortex matures before the limbic system, reducing emotional control","The limbic system (emotional/reward center) matures earlier than the prefrontal cortex (rational planning), creating a gap","Adolescents' brains are fully mature but they choose to take risks","The amygdala shrinks during adolescence, reducing fear responses"],ans:1,exp:"The limbic system — involved in emotion and reward — matures early in adolescence, while the prefrontal cortex — responsible for planning and impulse control — doesn't fully mature until the mid-20s. This gap promotes risk-taking."},
+{ch:9,q:"Research on driving simulations found that adolescents take more risks when:",opts:["They are alone in the car","They are driving on unfamiliar roads","Their peers are present","They are listening to music"],ans:2,exp:"Studies show that peer presence significantly increases risk-taking in adolescents (but not adults) — a finding with major real-world implications for teen driving."},
+{ch:9,q:"Adolescent parent conflicts tend to be about:",opts:["Major life decisions like career and religion","'Daily hassles' — small, everyday issues like chores, curfews, and appearance","Deep disagreements about political values","Academic performance and college plans primarily"],ans:1,exp:"Research shows that most parent-adolescent conflict centers on mundane everyday issues — the 'little things' like room cleanliness, clothing, and curfews — not fundamental values."},
+{ch:9,q:"Why are adolescents so emotionally invested in 'winning' arguments with their parents?",opts:["They are more cognitively advanced than their parents","Winning represents autonomy and self-determination as they separate from parents","They have been taught to be argumentative","They are less emotionally regulated than younger children"],ans:1,exp:"For adolescents, these arguments are about more than the surface topic — they are fundamentally about asserting independence and autonomy. 'Winning' signals that they are their own person."},
+{ch:9,q:"What does it mean that adolescents experience 'emotional lability'?",opts:["They feel emotions less intensely than adults","They experience more frequent and intense mood swings","They have difficulty identifying their emotions","They tend to be more emotionally stable than children"],ans:1,exp:"Emotional lability refers to rapid, intense mood fluctuations — adolescents can shift from very positive to very negative emotions quickly and frequently."},
+{ch:9,q:"With whom do adolescents tend to experience the MOST emotional lability?",opts:["Peers","Teachers","Parents and family members","Romantic partners"],ans:2,exp:"Research (including experience-sampling studies) shows that adolescents' most intense emotional ups and downs occur with parents and family, not with peers."},
+{ch:10,q:"According to Erikson, what is the central psychosocial conflict of adolescence?",opts:["Trust vs. Mistrust","Industry vs. Inferiority","Identity vs. Identity Confusion","Intimacy vs. Isolation"],ans:2,exp:"Erikson's 5th stage — Identity vs. Identity (Role) Confusion — centers on the question 'Who am I?' and involves resolving a coherent sense of self across multiple domains."},
+{ch:10,q:"What is a 'moratorium' in the context of Erikson's theory?",opts:["A permanent commitment to a set of values without exploration","A period of active questioning and exploration without yet committing to answers","A failure to explore identity at all","The final resolution of the identity crisis"],ans:1,exp:"Moratorium refers to a 'time-out' period in which an individual is actively exploring and questioning identity options but has not yet committed to answers — a necessary step toward identity achievement."},
+{ch:10,q:"Which identity status describes someone who has committed to an identity WITHOUT going through a period of exploration?",opts:["Identity diffusion","Identity moratorium","Identity foreclosure","Identity achievement"],ans:2,exp:"Foreclosure involves commitment without exploration — often adopting parents' or community's values without questioning them. The person has never gone through a moratorium."},
+{ch:10,q:"What does MAMA refer to in the context of identity development?",opts:["The role of mothers in shaping adolescent identity","The pattern of Moratorium–Achievement–Moratorium–Achievement, showing identity development is cyclical","A theory about the four identity statuses developed by Marcia","The measurement tool used to assess identity status"],ans:1,exp:"MAMA refers to the pattern where identity development is not a one-time event but an ongoing cycle of questioning (moratorium) followed by commitment (achievement), as new life circumstances prompt re-examination."},
+{ch:10,q:"What does it mean that Erikson's stages 'snowball' into each other?",opts:["Earlier stage conflicts have no effect on later stages","The resolution of each stage influences how well a person can resolve subsequent stages","Later stages are more important than earlier ones","Each stage must be perfectly resolved before moving on"],ans:1,exp:"Snowballing means that the resolution of each stage shapes the person's ability to handle later stages. For example, achieving a strong identity (stage 5) is needed to form true intimacy (stage 6)."},
+{ch:10,q:"According to James Marcia's framework, which status describes someone who is neither exploring nor committed?",opts:["Foreclosure","Achievement","Moratorium","Diffusion"],ans:3,exp:"Identity diffusion describes someone who is not actively exploring identity options and has not made commitments — they may be apathetic or avoidant about identity questions altogether."},
+{ch:10,q:"What are the key characteristics of Arnett's 'emerging adulthood' stage?",opts:["Stability, commitment, and financial independence","Identity exploration, self-focus, instability, feeling in-between, and a sense of possibilities","A clear sense of adult identity with some lingering adolescent traits","Primarily defined by entry into the workforce"],ans:1,exp:"Arnett describes emerging adulthood (roughly ages 18–29) as a distinct period characterized by identity exploration across domains, self-focus, instability, feeling in-between adolescence and adulthood, and optimism about possibilities."},
+{ch:10,q:"What does it mean that emerging adulthood is 'WEIRD'?",opts:["It is characterized by unusual behavior patterns in adolescents","The stage is primarily observed in Western, Educated, Industrialized, Rich, Democratic societies","The concept is confusing and poorly defined","It describes the strange transition between adolescence and adulthood"],ans:1,exp:"WEIRD is an acronym: Western, Educated, Industrialized, Rich, Democratic. Critics note that emerging adulthood as Arnett describes it is not a universal human stage — it mainly exists in affluent, post-industrial societies where extended education delays adult roles."},
+{ch:10,q:"Côte's criticism of emerging adulthood argues that its features are:",opts:["A natural and universal part of human development","Signs of social and economic progress","Symptoms of political economic inequality, not natural developmental features","Evidence that modern adolescence lasts longer"],ans:2,exp:"Côte argues that the instability and self-focus of emerging adulthood are not healthy developmental 'features' to celebrate but rather symptoms produced by political economic conditions — in other words, they reflect social problems, not a natural stage."},
+{ch:11,q:"According to Gottman's research, which of the following is a key characteristic of communication in happy couples?",opts:["They avoid conflict entirely","They maintain a high ratio of positive to negative interactions","They address problems immediately without letting feelings develop","They take turns talking without interrupting"],ans:1,exp:"Gottman's research found that happy couples maintain a high ratio of positive to negative exchanges — roughly 5:1 or higher. This 'positivity ratio' is strongly predictive of relationship stability."},
+{ch:11,q:"According to Gottman, which communication pattern is most DESTRUCTIVE to a marriage?",opts:["Anger","Criticism","Contempt","Stonewalling"],ans:2,exp:"While criticism, defensiveness, and stonewalling are all harmful ('the four horsemen'), contempt — which involves treating a partner with disrespect, mockery, or a sense of superiority — is the most destructive predictor of divorce."},
+{ch:11,q:"In Gottman's framework, what are 'bids for attention'?",opts:["Requests for sex or physical intimacy","Attempts to connect with a partner emotionally, which can be 'turned toward' or 'turned away'","Complaints about a partner's behavior","Formal discussions about relationship problems"],ans:1,exp:"Bids for attention (illustrated by the 'bird test') are small attempts to connect — a comment, a gesture, a question. Happy couples 'turn toward' bids (acknowledge and engage); unhappy couples 'turn away.'"},
+{ch:11,q:"Based on the research described in the text, what is the best way to reignite passion in a marriage?",opts:["Talking openly about what is missing in the relationship","Engaging in novel, exciting, and challenging activities together","Spending more quiet time at home together","Seeking couples therapy"],ans:1,exp:"Research by Aron and others suggests that engaging in novel, arousing, and challenging activities together — not just pleasant ones — reactivates the excitement associated with early love and helps reignite passion."},
+{ch:11,q:"What are Gottman's 3 core components of a successful marriage?",opts:["Trust, communication, and physical intimacy","Love maps, a fondness/admiration system, and turning toward bids for connection","Commitment, shared goals, and conflict resolution skills","Compatibility, attraction, and communication"],ans:1,exp:"Gottman identifies: (1) love maps — deep knowledge of each other's inner world; (2) the fondness and admiration system — maintaining positive regard; (3) turning toward bids for attention — responding positively to connection attempts."},
+{ch:11,q:"How does having a baby typically affect marital satisfaction?",opts:["It generally increases marital satisfaction for both partners","It has no measurable effect on marital satisfaction","It tends to decrease marital satisfaction, especially for mothers","It improves marital satisfaction only if the couple planned the pregnancy"],ans:2,exp:"Research consistently shows that the transition to parenthood is associated with a decline in marital satisfaction, particularly for mothers, due to increased workload, sleep deprivation, and changes in relationship dynamics."},
+{ch:11,q:"Which couples tend to fare BETTER in the transition to parenthood?",opts:["Couples who planned the pregnancy carefully","Couples with strong pre-baby relationship quality and who agree on division of labor","Couples who have the baby later in life","Couples where the mother does not work outside the home"],ans:1,exp:"Couples who had high relationship quality before the baby and who share similar expectations — especially about the division of childcare labor — tend to maintain greater satisfaction after the transition."},
+{ch:11,q:"Compared to 50 years ago, how much time do modern mothers spend on hands-on childcare?",opts:["About the same","Significantly less","Significantly more","Only slightly more"],ans:2,exp:"Despite the dramatic increase in maternal employment, research shows that modern mothers actually spend MORE time in direct, hands-on childcare than mothers did 50 years ago — reflecting elevated cultural standards for intensive parenting."},
+{ch:11,q:"What is the difference between intrinsic and extrinsic rewards in work?",opts:["Intrinsic rewards come from the employer; extrinsic rewards come from customers","Intrinsic rewards come from the work itself (meaning, flow, satisfaction); extrinsic rewards are external (pay, status)","Intrinsic rewards are monetary; extrinsic rewards are psychological","There is no meaningful difference — both motivate equally"],ans:1,exp:"Intrinsic rewards are internal — the satisfaction, meaning, and sense of flow that come from the work itself. Extrinsic rewards are external — salary, benefits, prestige, and job security."},
+{ch:11,q:"According to the research on college students and career success, which students are more likely to be successful AND happy?",opts:["Those who choose the highest-paying major","Those who choose fields aligned with their personal interests and strengths","Those who attend the most prestigious universities","Those who complete internships early in college"],ans:1,exp:"Research shows that college students who pursue fields aligned with their genuine interests and strengths tend to find more success and satisfaction in their careers than those who choose paths primarily for external rewards like salary."},
+{ch:11,q:"What is 'flow' as described by Csikszentmihalyi?",opts:["A meditative state of relaxation and low arousal","Total absorption in a challenging, goal-oriented task with intrinsic reward","A state of mild boredom that promotes creative thinking","The feeling of contentment after completing a difficult project"],ans:1,exp:"Flow is the experience of total absorption in a challenging activity that is intrinsically rewarding — characterized by intense focus, loss of self-consciousness, distorted time perception, and a sense of control."},
+{ch:11,q:"Under what conditions is flow most likely to occur?",opts:["When a task is very easy and stress-free","When skills are well-matched to the challenge level of a task","When working alone without any time pressure","When performing a task you are already an expert in"],ans:1,exp:"Flow occurs at the intersection of high challenge and high skill — when a task is demanding enough to engage you fully but not so difficult that it causes anxiety. Too easy = boredom; too hard = anxiety."},
+{ch:11,q:"Which of the following is NOT listed as a major barrier women face in the workplace?",opts:["The gender wage gap","Discrimination in hiring and promotion","Lack of legal protections against workplace harassment","Work environments and schedules that are not family-friendly"],ans:2,exp:"Legal protections (like Title VII) do exist — though enforcement is imperfect. The barriers identified in the text include the wage gap, discrimination, and the lack of family-friendly workplace policies."},
+{ch:11,q:"What is one helpful strategy for handling job loss or unemployment, according to the text?",opts:["Isolating yourself to focus on job searching full time","Maintaining structure, social connection, and a sense of purpose during the period of unemployment","Accepting that career change is unlikely and staying in your field","Prioritizing financial concerns above emotional well-being"],ans:1,exp:"The research-supported strategies include maintaining daily structure, staying socially connected, and preserving a sense of purpose and identity — all of which protect psychological well-being during unemployment."}
+];
+
+let questions = [];
+let current = 0;
+let score = 0;
+let chScore = {8:{c:0,t:0},9:{c:0,t:0},10:{c:0,t:0},11:{c:0,t:0}};
+let answered = false;
+let optionButtons = [];
+
+function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  return arr;
+}
+
+function chLabel(n){const m={8:'Chapter 8 — Puberty & Physical Dev.',9:'Chapter 9 — Cognition & Social Dev.',10:'Chapter 10 — Emerging Adulthood',11:'Chapter 11 — Work & Relationships'};return m[n];}
+function chClass(n){return 'ch'+n;}
+
+function updateHud(){
+  const total=questions.length;
+  const done=current+(answered?1:0);
+  document.getElementById('live-correct').textContent=score;
+  document.getElementById('live-remaining').textContent=Math.max(total-done,0);
+}
+
+function startQuiz(){
+  questions = shuffle([...ALL_QUESTIONS]);
+  current=0; score=0; answered=false;
+  optionButtons=[];
+  chScore={8:{c:0,t:0},9:{c:0,t:0},10:{c:0,t:0},11:{c:0,t:0}};
+  document.getElementById('quiz-main').style.display='block';
+  document.getElementById('score-screen').style.display='none';
+  showQuestion();
+}
+
+function showQuestion(){
+  answered=false;
+  const q=questions[current];
+  const total=questions.length;
+  document.getElementById('prog-fill').style.width=((current/total)*100)+'%';
+  document.getElementById('q-num').textContent='Question '+(current+1)+' of '+total;
+  document.getElementById('chapter-tag').innerHTML='<span class="chapter-badge '+chClass(q.ch)+'">'+chLabel(q.ch)+'</span>';
+  document.getElementById('q-text').textContent=q.q;
+  const fb=document.getElementById('feedback');
+  fb.className=''; fb.style.display='none'; fb.textContent='';
+  const nb=document.getElementById('next-btn');
+  nb.style.display='none';
+  nb.textContent=current<total-1?'Next question →':'See my results';
+
+  const opts=shuffle(q.opts.map((o,i)=>({text:o,origIdx:i})));
+  const od=document.getElementById('options');
+  od.innerHTML='';
+  optionButtons=[];
+  opts.forEach(opt=>{
+    const btn=document.createElement('button');
+    btn.className='opt-btn';
+    btn.dataset.origIdx=String(opt.origIdx);
+    btn.innerHTML='<span class="opt-key">'+String.fromCharCode(65+optionButtons.length)+'</span><span>'+opt.text+'</span>';
+    btn.addEventListener('click',()=>{
+      if(answered)return;
+      answered=true;
+      const correct=opt.origIdx===q.ans;
+      chScore[q.ch].t++;
+      if(correct){score++;chScore[q.ch].c++;}
+      btn.classList.add(correct?'correct':'wrong');
+      od.querySelectorAll('.opt-btn').forEach(b=>{
+        b.disabled=true;
+        if(Number(b.dataset.origIdx)===q.ans){b.classList.add('correct');}
+      });
+      fb.className='feedback show '+(correct?'correct-fb':'wrong-fb');
+      fb.style.display='block';
+      fb.textContent=(correct?'Correct! ':'Incorrect. ')+q.exp;
+      nb.style.display='inline-block';
+      updateHud();
+    });
+    od.appendChild(btn);
+    optionButtons.push(btn);
+  });
+  updateHud();
+}
+
+document.getElementById('next-btn').addEventListener('click',()=>{
+  current++;
+  if(current<questions.length){showQuestion();}
+  else{showScore();}
+});
+
+function showScore(){
+  document.getElementById('quiz-main').style.display='none';
+  const ss=document.getElementById('score-screen');
+  ss.style.display='block';
+  const pct=Math.round((score/questions.length)*100);
+  document.getElementById('score-pct').textContent=pct+'%';
+  document.getElementById('score-sub').textContent=score+' out of '+questions.length+' correct';
+  [8,9,10,11].forEach(ch=>{
+    const d=chScore[ch];
+    document.getElementById('sc'+ch).textContent=d.t>0?(d.c+'/'+d.t+' ('+Math.round(d.c/d.t*100)+'%)'):'Not covered';
+  });
+}
+
+document.getElementById('restart-btn').addEventListener('click',startQuiz);
+
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('quiz-main').style.display==='none')return;
+  if(!answered && e.key>='1' && e.key<='4'){
+    const idx=Number(e.key)-1;
+    if(optionButtons[idx]){optionButtons[idx].click();}
+  }
+  if(answered && (e.key==='Enter' || e.key==='N' || e.key==='n')){
+    const nextBtn=document.getElementById('next-btn');
+    if(nextBtn.style.display!=='none'){nextBtn.click();}
+  }
+});
+
+startQuiz();
+</script>
